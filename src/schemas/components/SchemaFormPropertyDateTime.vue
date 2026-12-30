@@ -16,7 +16,7 @@
   import { getTimezoneOffset } from 'date-fns-tz'
   import { computed, onBeforeMount, ref, watch } from 'vue'
   import { TimezoneSelect } from '@/components'
-  import { selectedTimezone, isInvalidDate, millisecondsInMinute, millisecondsInHour } from '@/utilities'
+  import { selectedTimezone, utcTimezone, isInvalidDate, millisecondsInMinute, millisecondsInHour } from '@/utilities'
 
   const props = defineProps<{
     value: string | null | undefined,
@@ -32,12 +32,12 @@
   const TIMEZONE_REGEX = /(\.\d{1,9})?([+-]\d{2}:?\d{2}|Z)$/
   const TIMEZONE_OFFSET_REGEX = /([+-]\d{2}:?\d{2}|Z)$/
 
-  const timezone = ref<string>(selectedTimezone.value ?? 'UTC')
+  const timezone = ref<string>(selectedTimezone.value ?? utcTimezone)
   const normalizedValue = computed(() => getNormalizedValue(props.value, timezone.value))
 
   onBeforeMount(() => {
     if (isNotNullish(props.value)) {
-      timezone.value = getTimezoneNameFromString(props.value) ?? selectedTimezone.value ?? 'UTC'
+      timezone.value = getTimezoneNameFromString(props.value) ?? selectedTimezone.value ?? utcTimezone
     }
   })
 
